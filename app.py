@@ -40,6 +40,191 @@ st.set_page_config(
 
 initialize_database()
 
+# -----------------------------
+# CONTINUITY VISUAL THEME
+# -----------------------------
+
+st.markdown("""
+<style>
+
+/* Main application */
+.stApp {
+    background: linear-gradient(135deg, #0b1120 0%, #111c30 100%);
+    color: #e5edf8;
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+
+/* Main headings */
+h1 {
+    color: #f1f5f9 !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: #67e8f9 !important;
+    font-weight: 700 !important;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background: #17263d;
+    border: 1px solid #29415e;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #67e8f9 !important;
+    font-weight: 800;
+}
+
+/* Containers */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(23, 38, 61, 0.65);
+    border: 1px solid #29415e;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* Expanders */
+[data-testid="stExpander"] {
+    background: #17263d;
+    border: 1px solid #29415e;
+    border-radius: 12px;
+}
+
+/* Buttons */
+.stButton > button,
+.stFormSubmitButton > button {
+    background: #0891b2;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 650;
+    padding: 0.55rem 1.1rem;
+    transition: 0.2s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: #0e7490;
+    color: white;
+    border: none;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    border: 1px solid #29415e;
+    border-radius: 12px;
+}
+
+/* Dividers */
+hr {
+    border-color: #29415e;
+}
+
+/* Captions */
+.stCaption {
+    color: #94a3b8;
+}
+
+/* Streamlit top header */
+header[data-testid="stHeader"] {
+    background: #0b1120 !important;
+}
+
+/* Streamlit toolbar */
+[data-testid="stToolbar"] {
+    background: transparent !important;
+}
+
+/* Main application background */
+[data-testid="stAppViewContainer"] {
+    background: #0b1120 !important;
+}
+
+/* Bottom footer */
+footer {
+    background: #0b1120 !important;
+    visibility: hidden;
+}
+
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background: #111c30 !important;
+}
+
+/* Dark text inside white input fields */
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea,
+div[data-baseweb="select"] input,
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+}
+
+/* Dropdown text */
+div[data-baseweb="select"] span {
+    color: #172033 !important;
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+}
+
+/* Expander header background and text */
+[data-testid="stExpander"] details summary {
+    background-color: #f8fafc !important;
+    color: #172033 !important;
+    border-radius: 10px;
+}
+
+/* Expander header text */
+[data-testid="stExpander"] details summary p,
+[data-testid="stExpander"] details summary span,
+[data-testid="stExpander"] details summary div {
+    color: #172033 !important;
+}
+
+/* Expander arrow */
+[data-testid="stExpander"] details summary svg {
+    fill: #172033 !important;
+    color: #172033 !important;
+}
+
+/* Metric labels */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p,
+[data-testid="stMetricLabel"] div,
+[data-testid="stMetricLabel"] span {
+    color: #cbd5e1 !important;
+    -webkit-text-fill-color: #cbd5e1 !important;
+    font-weight: 600 !important;
+}
+
+/* Metric values */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div {
+    color: #67e8f9 !important;
+    -webkit-text-fill-color: #67e8f9 !important;
+    font-weight: 800 !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 # -----------------------------
 # DEMO DATA
@@ -81,6 +266,198 @@ def load_demo_data():
         )
 
         add_record(record)
+
+
+# -----------------------------
+# HEADER
+# -----------------------------
+
+# -----------------------------
+# CONTINUITY BRAND HEADER
+# -----------------------------
+
+st.markdown("""<div style="padding:28px 30px;border-radius:16px;background:linear-gradient(110deg,#17263d,#12344a);border:1px solid #25617a;margin-bottom:20px;">
+<div style="color:#67e8f9;font-size:13px;font-weight:700;letter-spacing:3px;">
+ADAPTIVE INTELLIGENCE PLATFORM
+</div>
+<h1 style="color:#ffffff;font-size:42px;margin:10px 0;">
+CONTINUITY
+</h1>
+<p style="color:#cbd5e1;font-size:17px;margin-bottom:12px;">
+The Adaptive Operational Intelligence Engine
+</p>
+<div style="color:#67e8f9;font-size:12px;letter-spacing:1.5px;">
+RECONSTRUCT • DETECT • LEARN • ADAPT
+</div>
+</div>""", unsafe_allow_html=True)
+
+st.success("● Intelligence Engine Online")
+
+
+# -----------------------------
+# OVERVIEW
+# -----------------------------
+
+# -----------------------------
+# LOAD OPERATIONAL RECORDS
+# -----------------------------
+
+if st.button("Load Demo Scenario", type="primary"):
+    load_demo_data()
+    st.success("Demo scenario loaded!")
+    st.rerun()
+
+records = get_all_records()
+
+if not records:
+    st.info("Load the demo scenario to begin exploring CONTINUITY.")
+    st.stop()
+
+# -----------------------------
+# OPERATIONAL OVERVIEW
+# -----------------------------
+
+st.header("Operational Overview")
+
+st.caption("Live snapshot of the current operational environment.")
+
+total_records = len(records)
+incident_count = sum(1 for r in records if r[1] == "incident")
+active_plans = sum(1 for r in records if r[1] == "plan")
+
+completed_interventions = sum(
+    1 for item in get_all_interventions()
+    if item[6] == "Completed"
+)
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    st.metric("Total Records", total_records)
+
+with col2:
+    st.metric("Incidents", incident_count)
+
+with col3:
+    st.metric("Active Plans", active_plans)
+
+with col4:
+    st.metric("Completed Interventions", completed_interventions)
+# -----------------------------
+# RAW RECORDS
+# -----------------------------
+
+st.header("Operational Records")
+
+df = pd.DataFrame(
+    records,
+    columns=[
+        "ID", "Type", "Description",
+        "Source", "Timestamp", "Status"
+    ]
+)
+
+st.dataframe(df, width="stretch")
+
+
+# -----------------------------
+# CONTEXT RECONSTRUCTION
+# -----------------------------
+
+st.divider()
+
+st.header("1. Context Reconstruction")
+
+insights = reconstruct_context(records)
+
+temporal_insights = [
+    item for item in insights
+    if item["category"] == "TEMPORAL VERIFICATION"
+]
+
+if temporal_insights:
+
+    st.subheader("⏳ Temporal Verification Alerts")
+
+    for alert in temporal_insights:
+
+        st.warning(alert["message"])
+
+        st.write("Status:", alert["status"])
+
+        st.write("Evidence:")
+
+        for evidence in alert["evidence"]:
+            st.write(f"- {evidence}")
+
+        st.caption(alert["confidence"])
+
+for insight in insights:
+
+    with st.expander(insight["category"], expanded=True):
+
+        st.write(insight["message"])
+
+        st.write("Evidence:")
+
+        for evidence in insight["evidence"]:
+            st.write(f"- {evidence}")
+
+        st.caption(f"Confidence: {insight['confidence']}")
+
+
+# -----------------------------
+# FAILURE MEMORY
+# -----------------------------
+
+st.divider()
+
+st.header("2. Failure Memory")
+
+patterns = analyze_failure_history(records)
+
+if patterns:
+
+    for pattern in patterns:
+
+        st.warning(pattern["message"])
+
+        for evidence in pattern["evidence"]:
+            st.write(
+                f"- {evidence['record_id']}: "
+                f"{evidence['description']}"
+            )
+
+else:
+
+    st.info("No recurring patterns identified.")
+
+
+# -----------------------------
+# DECISION LIFELINE
+# -----------------------------
+
+st.divider()
+
+st.header("3. Decision Lifeline")
+
+interventions = evaluate_decisions(records)
+
+if interventions:
+
+    for intervention in interventions:
+
+        st.warning(intervention["title"])
+
+        st.write("Reason:", intervention["reason"])
+        st.write("Priority:", intervention["priority"])
+        st.write("Owner:", intervention["owner"])
+        st.write("Dependency:", intervention["dependency"])
+        st.write("Status:", intervention["status"])
+
+else:
+
+    st.success("No conflicting plan dependencies detected.")
 
 # -----------------------------
 # ML REPORT CLASSIFICATION
@@ -210,181 +587,6 @@ if "pending_report" in st.session_state:
         st.success("Report saved successfully!")
 
         st.rerun()
-
-# -----------------------------
-# HEADER
-# -----------------------------
-
-st.title("🔄 CONTINUITY")
-
-st.subheader("The Adaptive Operational Intelligence Engine")
-
-st.write(
-    "Understand changing situations, discover recurring problems, "
-    "and adapt operational decisions."
-)
-
-st.divider()
-
-
-# -----------------------------
-# LOAD RECORDS
-# -----------------------------
-
-if st.button("Load Demo Scenario"):
-
-    load_demo_data()
-
-    st.success("Demo scenario loaded!")
-    st.rerun()
-
-
-records = get_all_records()
-
-if not records:
-
-    st.info("Load the demo scenario to begin exploring CONTINUITY.")
-
-    st.stop()
-
-
-# -----------------------------
-# OVERVIEW
-# -----------------------------
-
-st.header("Operational Overview")
-
-col1, col2, col3 = st.columns(3)
-
-col1.metric("Total Records", len(records))
-
-col2.metric(
-    "Incident Records",
-    sum(1 for r in records if r[1] == "incident")
-)
-
-col3.metric(
-    "Active Plans",
-    sum(1 for r in records if r[1] == "plan")
-)
-
-
-# -----------------------------
-# RAW RECORDS
-# -----------------------------
-
-st.header("Operational Records")
-
-df = pd.DataFrame(
-    records,
-    columns=[
-        "ID", "Type", "Description",
-        "Source", "Timestamp", "Status"
-    ]
-)
-
-st.dataframe(df, width="stretch")
-
-
-# -----------------------------
-# CONTEXT RECONSTRUCTION
-# -----------------------------
-
-st.divider()
-
-st.header("1. Context Reconstruction")
-
-insights = reconstruct_context(records)
-
-temporal_insights = [
-    item for item in insights
-    if item["category"] == "TEMPORAL VERIFICATION"
-]
-
-if temporal_insights:
-
-    st.subheader("⏳ Temporal Verification Alerts")
-
-    for alert in temporal_insights:
-
-        st.warning(alert["message"])
-
-        st.write("Status:", alert["status"])
-
-        st.write("Evidence:")
-
-        for evidence in alert["evidence"]:
-            st.write(f"- {evidence}")
-
-        st.caption(alert["confidence"])
-
-for insight in insights:
-
-    with st.expander(insight["category"], expanded=True):
-
-        st.write(insight["message"])
-
-        st.write("Evidence:")
-
-        for evidence in insight["evidence"]:
-            st.write(f"- {evidence}")
-
-        st.caption(f"Confidence: {insight['confidence']}")
-
-
-# -----------------------------
-# FAILURE MEMORY
-# -----------------------------
-
-st.divider()
-
-st.header("2. Failure Memory")
-
-patterns = analyze_failure_history(records)
-
-if patterns:
-
-    for pattern in patterns:
-
-        st.warning(pattern["message"])
-
-        for evidence in pattern["evidence"]:
-            st.write(
-                f"- {evidence['record_id']}: "
-                f"{evidence['description']}"
-            )
-
-else:
-
-    st.info("No recurring patterns identified.")
-
-
-# -----------------------------
-# DECISION LIFELINE
-# -----------------------------
-
-st.divider()
-
-st.header("3. Decision Lifeline")
-
-interventions = evaluate_decisions(records)
-
-if interventions:
-
-    for intervention in interventions:
-
-        st.warning(intervention["title"])
-
-        st.write("Reason:", intervention["reason"])
-        st.write("Priority:", intervention["priority"])
-        st.write("Owner:", intervention["owner"])
-        st.write("Dependency:", intervention["dependency"])
-        st.write("Status:", intervention["status"])
-
-else:
-
-    st.success("No conflicting plan dependencies detected.")
-
 
 st.divider()
 
@@ -816,7 +1018,7 @@ if "integrated_transformations" in st.session_state:
 
 st.divider()
 
-st.header("AI Investigation")
+st.header("9. AI Investigation")
 st.caption(
     "Powered by AWS Strands Agents and Google Gemini. "
     "Investigate operational situations using existing CONTINUITY evidence."
